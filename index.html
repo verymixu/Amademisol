@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a170c">
+<title>Para Danae · Ama De Mi Sol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Dancing+Script:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Quicksand', 'Segoe UI', Tahoma, sans-serif;
+    color: #fff;
+    background: #3b0d3f;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---------- Fondo animado ---------- */
+  #fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255, 126, 179, .75) 0%, transparent 45%),
+      radial-gradient(circle at 85% 25%, rgba(255, 154, 139, .65) 0%, transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(176, 106, 179, .8) 0%, transparent 55%),
+      linear-gradient(135deg, #3b0d3f, #7a1f58 50%, #c2456b);
+    background-size: 180% 180%;
+    animation: fondoMover 16s ease-in-out infinite alternate;
+  }
+  @keyframes fondoMover {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+  }
+
+  /* ---------- Corazoncitos hechos con CSS ---------- */
+  .mini-heart {
+    --s: 16px;
+    --c: #ff5c8a;
+    display: block;
+    width: var(--s);
+    height: var(--s);
+    background: var(--c);
+    position: relative;
+    transform: rotate(-45deg);
+    border-radius: 0 0 calc(var(--s) * 0.15) calc(var(--s) * 0.15);
+    flex: 0 0 auto;
+  }
+  .mini-heart::before, .mini-heart::after {
+    content: '';
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .mini-heart::before { top: calc(var(--s) * -0.5); left: 0; }
+  .mini-heart::after  { top: 0; left: calc(var(--s) * 0.5); }
+  .heart-wrap {
+    display: grid;
+    place-items: center;
+    width: 124px;
+    height: 104px;
+    filter: drop-shadow(0 10px 22px rgba(255, 77, 141, .45));
+  }
+  .heart-wrap.grande { width: 144px; height: 122px; }
+  .heart-wrap.latido { animation: latido 1.2s ease-in-out infinite; }
+  @keyframes latido {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.16); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.1); }
+  }
+
+  /* ---------- Corazones flotantes de fondo ---------- */
+  .corazon-flotante {
+    position: fixed;
+    bottom: -14vh;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: subir linear forwards;
+  }
+  .corazon-flotante .mini-heart { filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .12)); }
+  @keyframes subir {
+    0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    12%  { opacity: .8; }
+    85%  { opacity: .8; }
+    100% { transform: translate(var(--dx), -118vh) rotate(var(--rot)); opacity: 0; }
+  }
+
+  /* ---------- Barra de navegacion entre paginas ---------- */
+  #nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px clamp(12px, 3vw, 28px);
+    background: rgba(43, 8, 44, .4);
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  #nav.oculto { opacity: 0; pointer-events: none; transform: translateY(-110%); }
+  #nav .marca {
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff;
+    white-space: nowrap;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+  }
+  #nav .marca b { color: #ffd6e4; font-weight: 700; }
+  .pasos {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pasos::-webkit-scrollbar { display: none; }
+  .paso {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, .62);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .82rem;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease, opacity .2s ease;
+  }
+  .paso .num {
+    width: 23px; height: 23px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, .16);
+    font-size: .73rem;
+    flex: 0 0 auto;
+    transition: background .2s ease, color .2s ease;
+  }
+  .paso:not(:disabled):hover { color: #fff; background: rgba(255, 255, 255, .1); }
+  .paso.activo { color: #fff; background: rgba(255, 255, 255, .18); }
+  .paso.activo .num { background: linear-gradient(135deg, #ff4d8d, #ff8a5c); color: #fff; }
+  .paso:disabled { opacity: .42; cursor: default; }
+
+  /* ---------- Contenedor de paginas ---------- */
+  #app {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 22px 16px;
+    scroll-behavior: smooth;
+  }
+  body.con-nav #app { padding-top: 90px; padding-bottom: 26px; }
+  .pagina { display: none; width: 100%; max-width: 800px; margin: 0 auto; }
+  .pagina.activa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: calc(100vh - 44px);
+    min-height: calc(100dvh - 44px);
+    animation: paginaEntra .55s cubic-bezier(.2, .8, .3, 1) both;
+  }
+  body.con-nav .pagina.activa {
+    min-height: calc(100vh - 116px);
+    min-height: calc(100dvh - 116px);
+  }
+  @keyframes paginaEntra {
+    from { opacity: 0; transform: translateY(22px) scale(.985); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff4d8d, #ff7a59);
+    box-shadow: 0 10px 26px rgba(255, 77, 141, .4), 0 2px 0 rgba(255, 255, 255, .35) inset;
+    transition: transform .22s ease, box-shadow .22s ease, opacity .4s ease, background .22s ease;
+    touch-action: manipulation;
+  }
+  .btn:hover {
+    transform: translateY(-2px) scale(1.035);
+    box-shadow: 0 14px 32px rgba(255, 77, 141, .5), 0 2px 0 rgba(255, 255, 255, .35) inset;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.ghost {
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .38);
+    box-shadow: none;
+  }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .24); box-shadow: none; }
+  .btn.revelar { opacity: 0; pointer-events: none; transform: translateY(10px); }
+  .btn.revelar.visible { opacity: 1; pointer-events: auto; transform: none; }
+  .btn.revelar.visible:hover { transform: translateY(-2px) scale(1.035); }
+  .btn-mini {
+    border: 1px solid rgba(255, 255, 255, .35);
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .88rem;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .btn-mini:hover { background: rgba(255, 255, 255, .22); transform: translateY(-1px); }
+  .enlace-volver {
+    margin-top: 16px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, .8);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .9rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 6px 10px;
+  }
+  .enlace-volver:hover { color: #fff; }
+
+  /* ---------- Encabezados de pagina ---------- */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #ffd6e4;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
+    padding: 7px 15px;
+    border-radius: 999px;
+    margin-bottom: 13px;
+  }
+  .pagina h2 {
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 700;
+    font-size: clamp(2.05rem, 6.4vw, 3rem);
+    line-height: 1.08;
+    color: #fff;
+    text-shadow: 0 5px 20px rgba(0, 0, 0, .28);
+    margin-bottom: 10px;
+  }
+  .pagina .intro {
+    color: rgba(255, 255, 255, .9);
+    font-size: clamp(.96rem, 2.4vw, 1.03rem);
+    line-height: 1.55;
+    max-width: 600px;
+    margin-bottom: 22px;
+  }
+  .nav-pagina {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    width: 100%;
+  }
+  .nav-pagina .btn { font-size: .95rem; padding: 13px 23px; }
+
+  /* ---------- Portada ---------- */
+  .chip-para {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255, 255, 255, .32);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-weight: 600;
+    font-size: .95rem;
+    color: #fff;
+    margin-bottom: 18px;
+    animation: aparecerSuave .7s ease both;
+  }
+  .chip-para strong { color: #ffd6e4; }
+
+  /* Sobre hecho con CSS */
+  .sobre-css {
+    position: relative;
+    width: clamp(140px, 38vw, 178px);
+    aspect-ratio: 1.5 / 1;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #ffe0ea, #ffc6da);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, .32), inset 0 0 0 1.5px rgba(255, 255, 255, .55);
+    animation: flotar 3s ease-in-out infinite;
+    margin: 4px 0 10px;
+    flex: 0 0 auto;
+  }
+  .sobre-css::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%; height: 56%;
+    background: linear-gradient(180deg, #ffe7ef, #ffd3e2);
+    clip-path: polygon(0 100%, 50% 12%, 100% 100%);
+    border-radius: 0 0 12px 12px;
+    z-index: 1;
+  }
+  .sobre-css .solapa {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 60%;
+    background: linear-gradient(180deg, #ff9fbe, #ff7ba6);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 12px 12px 0 0;
+    z-index: 2;
+  }
+  .sobre-css .sello {
+    position: absolute;
+    left: 50%; top: 58%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff7ba6, #e02a6b);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .28), inset 0 0 0 2px rgba(255, 255, 255, .35);
+    display: grid;
+    place-items: center;
+  }
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%      { transform: translateY(-14px) rotate(4deg); }
+  }
+  #p-inicio h1 {
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    line-height: 1.08;
+    margin: 16px 0 12px;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, .3);
+  }
+  .sub-portada {
+    max-width: 500px;
+    font-size: clamp(.98rem, 2.6vw, 1.07rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, .9);
+    margin-bottom: 28px;
+  }
+  .nota-portada { margin-top: 18px; font-size: .85rem; color: rgba(255, 255, 255, .72); }
+  @keyframes aparecerSuave {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Pagina 1: Nosotros ---------- */
+  .grid-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+  }
+  .dato {
+    background: rgba(255, 255, 255, .13);
+    border: 1px solid rgba(255, 255, 255, .26);
+    border-radius: 20px;
+    padding: 17px 18px 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .16);
+    transition: transform .25s ease, background .25s ease;
+  }
+  .dato:hover { transform: translateY(-4px); background: rgba(255, 255, 255, .18); }
+  .dato-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .28);
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #ffd6e4;
+    margin-bottom: 9px;
+  }
+  .dato h3 { font-size: 1.02rem; font-weight: 700; color: #fff; margin-bottom: 5px; }
+  .dato p { font-size: .9rem; line-height: 1.5; color: rgba(255, 255, 255, .87); }
+</style>
+
+<style>
+  /* ---------- Pagina 3: Mas detalles ---------- */
+  .lista-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 700px;
+    text-align: left;
+  }
+  .detalle {
+    position: relative;
+    background: rgba(255, 255, 255, .13);
+    border: 1px solid rgba(255, 255, 255, .26);
+    border-radius: 18px;
+    padding: 15px 18px 15px 22px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .14);
+    overflow: hidden;
+    transition: transform .25s ease, background .25s ease;
+  }
+  .detalle::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #ff4d8d, #ff8a5c);
+  }
+  .detalle:hover { transform: translateX(4px); background: rgba(255, 255, 255, .18); }
+  .detalle-top { display: flex; align-items: baseline; gap: 9px; margin-bottom: 4px; }
+  .detalle-num {
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #ffd6e4;
+    line-height: 1;
+  }
+  .detalle h3 { font-size: 1rem; font-weight: 700; color: #fff; }
+  .detalle p { font-size: .92rem; line-height: 1.55; color: rgba(255, 255, 255, .88); }
+
+  /* ---------- Pagina 2: La carta ---------- */
+  .hoja {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    max-height: 46vh;
+    max-height: 46dvh;
+    overflow-y: auto;
+    text-align: left;
+    padding: clamp(20px, 4.4vw, 34px);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fffaf4, #ffeef2);
+    border: 1px solid rgba(255, 255, 255, .8);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .38), 0 1px 0 #fff inset;
+    scrollbar-width: thin;
+    scrollbar-color: #f4a6c0 transparent;
+    cursor: pointer;
+  }
+  .hoja::-webkit-scrollbar { width: 6px; }
+  .hoja::-webkit-scrollbar-thumb { background: #f4a6c0; border-radius: 99px; }
+  .hoja .para {
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 5vw, 2rem);
+    color: #c2185b;
+    margin-bottom: 12px;
+  }
+  .hoja .texto p {
+    font-size: clamp(.98rem, 2.5vw, 1.06rem);
+    line-height: 1.66;
+    color: #4a2c3a;
+    margin-bottom: 11px;
+  }
+  .hoja .texto p:last-child { margin-bottom: 0; }
+  .hoja .firma {
+    margin-top: 16px;
+    text-align: right;
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 600;
+    font-size: clamp(1.3rem, 4vw, 1.55rem);
+    color: #a8325c;
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+  .hoja .firma.visible { opacity: 1; }
+  .pista-carta {
+    margin-top: 10px;
+    font-size: .85rem;
+    color: rgba(255, 255, 255, .8);
+    opacity: 0;
+    transition: opacity .3s ease;
+    min-height: 20px;
+  }
+  .pista-carta.visible { opacity: 1; }
+
+  /* ---------- Pagina 4: Mini juego (memorama) ---------- */
+  .memoria-stats {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+  .memoria-stats span {
+    background: rgba(255, 255, 255, .13);
+    border: 1px solid rgba(255, 255, 255, .25);
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .9);
+  }
+  .memoria-stats strong { color: #ffd6e4; font-weight: 700; }
+  .memoria-mensaje {
+    min-height: 24px;
+    font-size: .93rem;
+    font-weight: 600;
+    color: #ffe3ee;
+    margin-bottom: 12px;
+    padding: 0 8px;
+  }
+  .memoria-tablero {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 660px;
+  }
+  .memoria-carta {
+    height: 96px;
+    perspective: 900px;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .memoria-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.3, .8, .3, 1);
+  }
+  .memoria-carta.volteada .memoria-inner,
+  .memoria-carta.acertada .memoria-inner { transform: rotateY(180deg); }
+  .memoria-cara {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid rgba(255, 255, 255, .3);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+    overflow: hidden;
+  }
+  .memoria-dorso {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background .2s ease;
+  }
+  .memoria-carta:not(.volteada):not(.acertada):hover .memoria-dorso {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .14));
+  }
+  .memoria-dorso .mini-heart { opacity: .85; }
+  .memoria-frente {
+    transform: rotateY(180deg);
+    padding: 6px;
+    text-align: center;
+    font-weight: 700;
+    font-size: clamp(.82rem, 2.2vw, 1.02rem);
+    color: #fff;
+    line-height: 1.15;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .2);
+    background: linear-gradient(150deg, #ff5c8a, #ff7a59);
+  }
+  .memoria-frente.par-2 { background: linear-gradient(150deg, #a855f7, #ec4899); }
+  .memoria-frente.par-3 { background: linear-gradient(150deg, #f43f5e, #fb923c); }
+  .memoria-frente.par-4 { background: linear-gradient(150deg, #ec4899, #f472b6); }
+  .memoria-frente.par-5 { background: linear-gradient(150deg, #6366f1, #8b5cf6); }
+  .memoria-frente.par-6 { background: linear-gradient(150deg, #0ea5e9, #14b8a6); }
+  .memoria-carta.acertada .memoria-frente {
+    box-shadow: 0 0 0 2.5px rgba(255, 255, 255, .95), 0 10px 24px rgba(0, 0, 0, .2);
+  }
+  .memoria-completa {
+    display: none;
+    max-width: 560px;
+    margin-top: 16px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .36);
+    font-weight: 700;
+    font-size: .97rem;
+    line-height: 1.45;
+    color: #fff;
+  }
+  .memoria-completa.visible { display: block; animation: aparecerSuave .5s ease both; }
+  #btnJuegoReiniciar { margin-top: 14px; }
+
+  /* ---------- Pagina 5: La pregunta ---------- */
+  .tarjeta-vidrio {
+    width: 100%;
+    max-width: 600px;
+    padding: clamp(24px, 5vw, 38px) clamp(20px, 5vw, 36px);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .32);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .32), 0 1px 0 rgba(255, 255, 255, .3) inset;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tarjeta-vidrio h2 {
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 700;
+    font-size: clamp(2rem, 7vw, 2.95rem);
+    line-height: 1.12;
+    margin: 6px 0 10px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, .25);
+  }
+  .tarjeta-vidrio .pista {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, .9);
+    line-height: 1.5;
+  }
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    min-height: 58px;
+  }
+  .btn.si {
+    font-size: 1.15rem;
+    padding: 15px 32px;
+    background: linear-gradient(135deg, #ff3d7f, #ff8a5c);
+    z-index: 5;
+  }
+  .btn.no {
+    background: rgba(255, 255, 255, .95);
+    color: #b0235f;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+    z-index: 45;
+  }
+  .btn.no:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, .22); }
+  .btn.no.fugitivo {
+    position: fixed;
+    transition: left .28s cubic-bezier(.2, .8, .3, 1), top .28s cubic-bezier(.2, .8, .3, 1), transform .28s ease, background .22s ease;
+  }
+
+  /* ---------- Final ---------- */
+  .ticket {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 15px;
+    padding: 8px 17px;
+    border-radius: 12px;
+    border: 1.5px dashed rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .12);
+    font-weight: 700;
+    font-size: .84rem;
+    letter-spacing: .02em;
+    color: #ffe3ee;
+  }
+  .texto-final {
+    font-size: clamp(.98rem, 2.5vw, 1.04rem);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, .94);
+  }
+  .pd {
+    margin-top: 15px;
+    font-family: 'Dancing Script', 'Georgia', cursive;
+    font-weight: 600;
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    color: #ffd6e4;
+  }
+  .btn.fantasma {
+    margin-top: 22px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .4);
+    box-shadow: none;
+    font-size: .95rem;
+    padding: 11px 24px;
+  }
+  .btn.fantasma:hover { background: rgba(255, 255, 255, .26); box-shadow: none; }
+
+  /* ---------- Explosion de corazones ---------- */
+  .corazon-boom {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 40;
+    pointer-events: none;
+    animation: boom 1.7s cubic-bezier(.15, .85, .35, 1) forwards;
+  }
+  @keyframes boom {
+    0% { transform: translate(-50%, -50%) scale(.3) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; }
+    100% {
+      transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot));
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    .paso { padding: 5px; }
+    .paso .etiqueta { display: none; }
+    .paso.activo .etiqueta { display: inline; }
+    #nav .marca { font-size: 1.25rem; }
+  }
+  @media (max-width: 560px) {
+    .grid-datos { grid-template-columns: 1fr; }
+    .memoria-tablero { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .memoria-carta { height: 84px; }
+    .memoria-frente { font-size: .8rem; }
+    .hoja { max-height: 42dvh; }
+    .nav-pagina .btn { padding: 12px 19px; font-size: .9rem; }
+  }
+  @media (max-height: 640px) {
+    .sobre-css { width: 120px; }
+    #p-inicio h1 { margin-top: 8px; }
+    .hoja { max-height: 38dvh; }
+  }
+</style>
+<style id="tema-milo">
+  /* ---------- Tema: Milo J · La Vida Era Mas Corta · Ama De Mi Sol ---------- */
+  body { font-family: 'Karla', 'Segoe UI', Tahoma, sans-serif; color: #f6ead4; background: #140d08; }
+
+  #fondo {
+    background:
+      radial-gradient(ellipse 70% 55% at 16% 10%, rgba(242, 170, 76, .42), transparent 62%),
+      radial-gradient(ellipse 55% 48% at 86% 18%, rgba(190, 96, 42, .42), transparent 62%),
+      radial-gradient(ellipse 85% 60% at 50% 102%, rgba(96, 50, 20, .8), transparent 66%),
+      linear-gradient(150deg, #120b07 0%, #2a170c 44%, #4a2813 78%, #7c451d 100%);
+    background-size: 180% 180%;
+    animation: fondoMover 18s ease-in-out infinite alternate;
+  }
+  #fondo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  /* Particulas doradas */
+  .particula { position: fixed; bottom: -6vh; z-index: 1; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle at 35% 30%, #ffe9be, #f0ad4e 58%, rgba(240, 173, 78, 0) 74%); box-shadow: 0 0 10px rgba(243, 178, 79, .55); animation: subir linear forwards; }
+
+  /* Solecito CSS */
+  .sol-wrap { display: grid; place-items: center; width: 170px; height: 152px; animation: solPulso 3.2s ease-in-out infinite; filter: drop-shadow(0 0 26px rgba(243, 178, 79, .5)); }
+  .sol-wrap.grande { width: 200px; height: 176px; }
+  .sol { --s: 64px; position: relative; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff3cc 0%, #ffd587 34%, #f0a43c 68%, #bf6420 100%); box-shadow: inset -6px -8px 14px rgba(110, 50, 12, .45), 0 0 26px rgba(243, 178, 79, .55); }
+  .sol::before { content: ''; position: absolute; inset: calc(var(--s) * -0.56); border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 205, 130, .95) 0deg 4deg, transparent 4deg 30deg); -webkit-mask: radial-gradient(circle, transparent 0 58%, #000 59% 80%, transparent 81%); mask: radial-gradient(circle, transparent 0 58%, #000 59% 80%, transparent 81%); animation: girar 28s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes solPulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+
+  /* Navegacion */
+  #nav { background: rgba(18, 11, 7, .66); border-bottom: 1px solid rgba(242, 180, 92, .16); }
+  #nav .marca { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 1.22rem; letter-spacing: -.015em; color: #fff7e8; }
+  #nav .marca b { color: #f2b45c; font-weight: 800; }
+  .paso { font-family: 'Karla', sans-serif; color: rgba(246, 234, 212, .55); }
+  .paso .num { background: rgba(242, 180, 92, .12); color: rgba(246, 234, 212, .75); font-weight: 700; }
+  .paso:not(:disabled):hover { color: #fff7e8; background: rgba(242, 180, 92, .1); }
+  .paso.activo { color: #2a1708; background: linear-gradient(135deg, #f2b45c, #d98b3a); }
+  .paso.activo .num { background: rgba(42, 23, 8, .2); color: #2a1708; }
+
+  /* Botones */
+  .btn { font-family: 'Archivo', sans-serif; font-weight: 700; letter-spacing: .01em; border-radius: 12px; color: #2a1708; background: linear-gradient(135deg, #f5c16c, #dc8f3c); box-shadow: 0 10px 26px rgba(220, 143, 60, .32), 0 1px 0 rgba(255, 255, 255, .4) inset; }
+  .btn:hover { box-shadow: 0 14px 34px rgba(220, 143, 60, .45), 0 1px 0 rgba(255, 255, 255, .4) inset; }
+  .btn.ghost, .btn.fantasma { background: rgba(255, 231, 196, .07); border: 1px solid rgba(242, 180, 92, .38); color: #f6ead4; box-shadow: none; }
+  .btn.ghost:hover, .btn.fantasma:hover { background: rgba(242, 180, 92, .16); box-shadow: none; }
+  .btn-mini { font-family: 'Karla', sans-serif; border: 1px solid rgba(242, 180, 92, .38); background: rgba(242, 180, 92, .08); color: #f6ead4; }
+  .btn-mini:hover { background: rgba(242, 180, 92, .18); }
+  .enlace-volver { color: rgba(242, 180, 92, .85); }
+
+  /* Encabezados */
+  .kicker { font-family: 'Karla', sans-serif; color: #f2b45c; background: rgba(242, 180, 92, .07); border: 1px solid rgba(242, 180, 92, .32); border-radius: 5px; letter-spacing: .18em; }
+  .pagina h2 { font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; color: #fff7e8; text-shadow: 0 4px 24px rgba(0, 0, 0, .35); font-size: clamp(1.85rem, 5vw, 2.65rem); }
+  .pagina .intro { font-family: 'Karla', sans-serif; color: rgba(246, 234, 212, .82); }
+
+  /* Portada */
+  .chip-para { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.35rem; padding: 3px 22px 6px; color: #f6ead4; background: rgba(255, 231, 196, .07); border: 1px solid rgba(242, 180, 92, .38); }
+  .chip-para strong { color: #f2b45c; font-weight: 700; }
+  .sobre-css { background: linear-gradient(180deg, #f7e7c9, #e7cda3); box-shadow: 0 24px 46px rgba(0, 0, 0, .45), inset 0 0 0 1.5px rgba(255, 248, 230, .6); }
+  .sobre-css::after { background: linear-gradient(180deg, #fbf0dc, #ecd6b0); }
+  .sobre-css .solapa { background: linear-gradient(180deg, #d58a45, #b6642c); }
+  .sobre-css .sello { background: radial-gradient(circle at 35% 30%, #e29b4a, #8f4318 70%); box-shadow: 0 4px 10px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(255, 236, 200, .35); }
+  #p-inicio h1 { font-family: 'Archivo', sans-serif; font-weight: 900; font-size: clamp(2.3rem, 7.4vw, 3.7rem); letter-spacing: -.035em; line-height: 1; color: #fff7e8; text-shadow: 0 6px 28px rgba(0, 0, 0, .4); margin: 14px 0 12px; }
+  .sub-portada { color: rgba(246, 234, 212, .84); font-size: clamp(.97rem, 2.4vw, 1.05rem); margin-bottom: 24px; }
+  .nota-portada { color: rgba(246, 234, 212, .55); }
+
+  /* Reproductor de musica */
+  .reproductor { display: flex; align-items: center; gap: 12px; width: min(100%, 400px); margin-top: 22px; padding: 10px 12px; border-radius: 14px; text-align: left; background: rgba(255, 231, 196, .07); border: 1px solid rgba(242, 180, 92, .28); box-shadow: 0 14px 32px rgba(0, 0, 0, .28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .vinilo { position: relative; width: 50px; height: 50px; border-radius: 50%; flex: 0 0 auto; background: radial-gradient(circle, #f2b45c 0 11%, #6b3a1b 12% 15%, #24150c 16% 24%, #3d2818 25% 33%, #1d110a 34% 44%, #382417 45% 52%, #170e08 53% 100%); box-shadow: 0 4px 12px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 220, 170, .12); }
+  .vinilo::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: #1a1009; transform: translate(-50%, -50%); }
+  .reproductor.sonando .vinilo { animation: girar 2.8s linear infinite; }
+  .repro-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+  .repro-info .repro-eyebrow { font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #f2b45c; font-family: 'Karla', sans-serif; }
+  .repro-info strong { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: .96rem; letter-spacing: -.01em; color: #fff7e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+  .repro-info .repro-artista { font-size: .78rem; color: rgba(246, 234, 212, .68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn-musica { position: relative; display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto; border: none; border-radius: 50%; cursor: pointer; color: #2a1708; background: linear-gradient(135deg, #f5c16c, #dc8f3c); box-shadow: 0 6px 16px rgba(0, 0, 0, .35); transition: transform .2s ease, opacity .3s ease, box-shadow .2s ease, background .2s ease; }
+  .btn-musica:hover { transform: scale(1.07); }
+  .btn-musica:active { transform: scale(.95); }
+  .btn-musica .icono-musica { position: relative; display: block; width: 14px; height: 14px; }
+  .btn-musica .icono-musica::before { content: ''; position: absolute; left: 2px; top: 0; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; }
+  .btn-musica.sonando .icono-musica::before { left: 1px; top: 1px; width: 4px; height: 12px; border: none; background: currentColor; box-shadow: 7px 0 0 currentColor; }
+  .btn-musica.flotante { position: fixed; right: 16px; bottom: 16px; z-index: 70; width: 48px; height: 48px; background: rgba(24, 14, 8, .82); color: #f2b45c; border: 1px solid rgba(242, 180, 92, .5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .btn-musica.flotante:hover { background: rgba(42, 25, 13, .92); }
+  .btn-musica.flotante.oculto { opacity: 0; pointer-events: none; transform: scale(.8); }
+
+  /* Nosotros */
+  .dato { background: rgba(255, 231, 196, .06); border: 1px solid rgba(242, 180, 92, .24); border-radius: 16px; box-shadow: 0 12px 28px rgba(0, 0, 0, .22); }
+  .dato:hover { background: rgba(255, 231, 196, .1); }
+  .dato-num { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: .74rem; letter-spacing: .06em; color: #f2b45c; background: rgba(242, 180, 92, .1); border: 1px solid rgba(242, 180, 92, .32); }
+  .dato h3 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: .98rem; letter-spacing: -.01em; color: #fff7e8; }
+  .dato p { color: rgba(246, 234, 212, .8); }
+
+  /* Carta */
+  .hoja { background: linear-gradient(180deg, #fff8ea, #f4e3c7); border: 1px solid rgba(255, 248, 232, .7); box-shadow: 0 26px 60px rgba(0, 0, 0, .5), 0 1px 0 #fff inset; scrollbar-color: #c98d4a transparent; }
+  .hoja::-webkit-scrollbar-thumb { background: #c98d4a; }
+  .hoja .para { color: #8a4a1e; }
+  .hoja .texto p { color: #37271b; font-family: 'Karla', sans-serif; }
+  .hoja .firma { color: #7a3d17; }
+  .pista-carta { color: rgba(242, 180, 92, .82); }
+
+  /* Razones */
+  .razon-cara { border-color: rgba(242, 180, 92, .28); box-shadow: 0 12px 28px rgba(0, 0, 0, .26); }
+  .razon-frente { background: rgba(255, 231, 196, .07); }
+  .razon-frente .num { color: #f2b45c; }
+  .razon-frente .toca { color: rgba(246, 234, 212, .62); }
+  .razon-atras { background: linear-gradient(160deg, #fff8ec, #f3e1c2); }
+  .razon-atras .titulo-razon { font-family: 'Archivo', sans-serif; font-weight: 700; color: #8a4a1e; }
+  .razon-atras .texto-razon { color: #4a3524; font-family: 'Karla', sans-serif; }
+
+  /* Detalles */
+  .detalle { background: rgba(255, 231, 196, .06); border: 1px solid rgba(242, 180, 92, .24); border-radius: 16px; box-shadow: 0 12px 28px rgba(0, 0, 0, .2); }
+  .detalle::before { background: linear-gradient(180deg, #f2b45c, #b6642c); }
+  .detalle:hover { background: rgba(255, 231, 196, .1); }
+  .detalle-num { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: .8rem; letter-spacing: .05em; color: #f2b45c; }
+  .detalle h3 { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: .97rem; letter-spacing: -.01em; color: #fff7e8; }
+  .detalle p { color: rgba(246, 234, 212, .82); }
+
+  /* Mini juego */
+  .memoria-stats span { background: rgba(255, 231, 196, .06); border-color: rgba(242, 180, 92, .26); color: rgba(246, 234, 212, .85); }
+  .memoria-stats strong { color: #f2b45c; }
+  .memoria-mensaje { color: #f2c37e; }
+  .memoria-cara { border-color: rgba(242, 180, 92, .28); box-shadow: 0 10px 24px rgba(0, 0, 0, .26); }
+  .memoria-dorso { background: linear-gradient(150deg, rgba(255, 231, 196, .14), rgba(255, 231, 196, .04)); }
+  .memoria-carta:not(.volteada):not(.acertada):hover .memoria-dorso { background: linear-gradient(150deg, rgba(255, 231, 196, .22), rgba(255, 231, 196, .08)); }
+  .memoria-frente { background: linear-gradient(150deg, #f0b45a, #d4812f); color: #2a1708; text-shadow: none; font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -.01em; }
+  .memoria-frente.par-2 { background: linear-gradient(150deg, #c96a2e, #8a3f1c); color: #fff7e8; }
+  .memoria-frente.par-3 { background: linear-gradient(150deg, #dfb13a, #b07a1e); }
+  .memoria-frente.par-4 { background: linear-gradient(150deg, #e88a5a, #bc543a); color: #fff7e8; }
+  .memoria-frente.par-5 { background: linear-gradient(150deg, #8a6a44, #523a22); color: #fff7e8; }
+  .memoria-frente.par-6 { background: linear-gradient(150deg, #f6d38a, #cfa04e); }
+  .memoria-carta.acertada .memoria-frente { box-shadow: 0 0 0 2.5px #f2b45c, 0 10px 24px rgba(0, 0, 0, .28); }
+  .memoria-completa { background: rgba(255, 231, 196, .08); border-color: rgba(242, 180, 92, .36); color: #fff7e8; }
+
+  /* Pregunta / final */
+  .tarjeta-vidrio { background: rgba(255, 231, 196, .07); border: 1px solid rgba(242, 180, 92, .26); box-shadow: 0 26px 60px rgba(0, 0, 0, .4), 0 1px 0 rgba(255, 240, 214, .16) inset; }
+  .tarjeta-vidrio h2 { font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -.03em; line-height: 1.06; color: #fff7e8; }
+  .tarjeta-vidrio .pista { color: rgba(246, 234, 212, .82); }
+  .btn.si { color: #2a1708; background: linear-gradient(135deg, #f5c16c, #dc8f3c); font-family: 'Archivo', sans-serif; font-weight: 800; }
+  .btn.no { background: #f6ead4; color: #5a2d12; font-family: 'Archivo', sans-serif; font-weight: 800; }
+  .ticket { border: 1.5px dashed rgba(242, 180, 92, .55); background: rgba(242, 180, 92, .08); color: #f2b45c; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: .78rem; letter-spacing: .04em; border-radius: 8px; text-transform: uppercase; }
+  .texto-final { color: rgba(246, 234, 212, .92); }
+  .pd { color: #f2b45c; }
+
+  /* Destellos del mini juego y explosion final */
+  .memoria-dorso .sol { --s: 21px; opacity: .95; filter: drop-shadow(0 0 6px rgba(243, 178, 79, .55)); }
+  .sol-boom { position: fixed; left: 50%; top: 50%; z-index: 40; pointer-events: none; animation: boom 1.7s cubic-bezier(.15, .85, .35, 1) forwards; }
+  .sol-boom .sol { box-shadow: inset -2px -3px 5px rgba(110, 50, 12, .4), 0 0 14px rgba(241, 160, 70, .7); }
+  .sol-boom .sol::before { display: none; }
+
+  /* Ajustes mobile */
+  @media (max-width: 560px) {
+    .reproductor { width: 100%; }
+    .sol-wrap { width: 148px; height: 132px; }
+    .sol-wrap.grande { width: 172px; height: 152px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="fondo" aria-hidden="true"></div>
+
+<header id="nav" class="oculto">
+  <div class="marca">Mixu <b>y</b> Danae</div>
+  <nav class="pasos" id="pasos" aria-label="Paginas"></nav>
+</header>
+
+<main id="app">
+
+  <!-- ============ PORTADA ============ -->
+  <section class="pagina activa" id="p-inicio">
+    <div class="chip-para">Para <strong id="nombrePortada">Danae</strong> :3</div>
+    <div class="sobre-css" aria-hidden="true">
+      <span class="solapa"></span>
+      <span class="sello"><span class="sol" style="--s:17px"></span></span>
+    </div>
+    <h1>Hola, mi amor</h1>
+    <p class="sub-portada">Mixu te dejo algo especial... son 6 paginas, un mini juego y una preguntita al final</p>
+    <button class="btn" id="btnAbrir" type="button">Abrir el sobre</button>
+    <p class="nota-portada">Prometido: se lee en dos minutitos</p>
+
+    <div class="reproductor" id="reproductor">
+      <span class="vinilo" aria-hidden="true"></span>
+      <div class="repro-info">
+        <span class="repro-eyebrow">Suena de fondo</span>
+        <strong>Ama De Mi Sol</strong>
+        <span class="repro-artista">Milo J · COLORS Show</span>
+      </div>
+      <button class="btn-musica" id="btnMusicaPortada" type="button" aria-label="Poner la cancion" aria-pressed="false">
+        <span class="icono-musica" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ PAGINA 1: NOSOTROS ============ -->
+  <section class="pagina" id="p-nosotros">
+    <div class="kicker">Pagina 1 de 6 · Nosotros</div>
+    <h2>Lo nuestro, en cositas</h2>
+    <p class="intro">Antes de la cartita, un repaso de las cosas que me hacen sonreir cuando pienso en vos:</p>
+
+    <div class="grid-datos">
+      <article class="dato">
+        <span class="dato-num">01</span>
+        <h3>Nuestro Teamomuxo</h3>
+        <p>Esa palabra que inventamos y que ya significa todo. Yo te amo muxo... y vos a mi maash. Ya es como nuestro idioma.</p>
+      </article>
+      <article class="dato">
+        <span class="dato-num">02</span>
+        <h3>Las llamadas</h3>
+        <p>Me pediste si podiamos mantener llamada aunque sea un rato, y desde entonces esos ratitos son lo mejor de mis dias. Aunque estes por bañarte o por salir, si es con vos me quedo.</p>
+      </article>
+      <article class="dato">
+        <span class="dato-num">03</span>
+        <h3>Las fotos y los avisos</h3>
+        <p>Cuando me pedis fotos, cuando me decis que me cuide o cuando me avisas que ya saliste. Me gusta que te preocupes por mi y que quieras saber de mi dia.</p>
+      </article>
+      <article class="dato">
+        <span class="dato-num">04</span>
+        <h3>El arbolito</h3>
+        <p>El arbolito de Mixu y tu regalito que se abre el 25. Ya me hace ilusion como si fuera Navidad de chiquito.</p>
+      </article>
+      <article class="dato">
+        <span class="dato-num">05</span>
+        <h3>Tus risas y tus uwu</h3>
+        <p>Tus carcajadas en mayusculas, tus uwu cuando estas mimosa y tu forma de contar todo. Con vos hasta lo aburrido es divertido.</p>
+      </article>
+      <article class="dato">
+        <span class="dato-num">06</span>
+        <h3>Lo que viene</h3>
+        <p>Todo esto es lindo, y en las proximas paginas te cuento con mas detalle lo que siento y lo que quiero que tengamos.</p>
+      </article>
+      <article class="dato">
+        <span class="dato-num">07</span>
+        <h3>Me haces bien</h3>
+        <p>No se como explicarlo, pero cuando hablo con vos me cambia el dia. Si estoy bajoneado y me escribis, ya esta, se me pasa un poco.</p>
+      </article>
+      <article class="dato">
+        <span class="dato-num">08</span>
+        <h3>Lo que siento por vos</h3>
+        <p>Me gustas, te quiero y te amo. Lo digo asi de simple porque no encontre otra forma de decirlo que no sea esta.</p>
+      </article>
+    </div>
+
+    <div class="nav-pagina">
+      <button class="btn ghost" type="button" data-ir="p-inicio">Portada</button>
+      <button class="btn" type="button" data-ir="p-carta">Siguiente: la cartita</button>
+    </div>
+  </section>
+
+  <!-- ============ PAGINA 2: LA CARTA ============ -->
+  <section class="pagina" id="p-carta">
+    <div class="kicker">Pagina 2 de 6 · La carta</div>
+    <h2>Algo que queria decirte</h2>
+
+    <div class="hoja" id="hoja" title="Toca para leerla completa">
+      <p class="para" id="para"></p>
+      <div class="texto" id="textoCarta"></div>
+      <p class="firma" id="firma"></p>
+    </div>
+    <p class="pista-carta" id="pistaCarta">Toca la hojita si queres leerla toda de una</p>
+
+    <div class="nav-pagina">
+      <button class="btn ghost" type="button" data-ir="p-nosotros">Volver a Nosotros</button>
+      <button class="btn revelar" id="btnResponder" type="button" data-ir="p-razones">Siguiente: mis razones</button>
+    </div>
+  </section>
+
+  <!-- ============ PAGINA 3: MAS DETALLES ============ -->
+  <section class="pagina" id="p-detalles">
+    <div class="kicker">Pagina 4 de 6 · Mas detalles</div>
+    <h2>Cosas que me acuerdo de nosotros</h2>
+    <p class="intro">Unas cuantas cosas del chat que me quedaron grabadas y que queria dejarte por escrito:</p>
+
+    <div class="lista-detalles">
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">01</span><h3>El 24</h3></div>
+        <p>Me dijiste ya estamos 24 y que no me olvidara de sacar muchas fotos. Obvio que me acuerdo. Ese dia me di cuenta de que hasta un mensaje cortito tuyo me alegra el dia entero.</p>
+      </article>
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">02</span><h3>El Teamomuxo</h3></div>
+        <p>Vos arrancaste con el Teamomuxo y yo te segui con un yo te amo muxo maash. Ya es nuestra palabra oficial: no significa nada para el resto, pero para nosotros lo es todo.</p>
+      </article>
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">03</span><h3>Las llamadas</h3></div>
+        <p>Me preguntaste si podiamos mantener llamada aunque fuera un rato y me quede pensando en eso todo el dia. Me gusta estar en llamada con vos aunque cada uno este en la suya.</p>
+      </article>
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">04</span><h3>El arbolito</h3></div>
+        <p>Me pasaste el arbolito de Mixu dos veces y me dejaste un regalo ahi adentro. Se abre el 25 y ya me hace ilusion. Gracias por pensar en mi.</p>
+      </article>
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">05</span><h3>Tus cuidados</h3></div>
+        <p>Que me avises cuando salga, que me digas cuidate y que te preocupes por mi. No sabes lo lindo que se siente que alguien te cuide asi.</p>
+      </article>
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">06</span><h3>Tus uwu y tus carcajadas</h3></div>
+        <p>Tus mensajes en mayusculas, tus carcajadas y ese uwu que pones cuando estas mimosa. No falla: me sacan una sonrisa hasta en el peor dia.</p>
+      </article>
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">07</span><h3>Lo que me pasa cuando me escribis</h3></div>
+        <p>No exagero: si me escribis vos, ya arranco el dia de otra manera. Me pongo de buen humor y me dan ganas de contarte todo lo que hago.</p>
+      </article>
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">08</span><h3>Cuando me decis amor</h3></div>
+        <p>Me gusta como suena cuando me hablas asi. Me haces sentir querido de una forma que no me habia pasado con nadie, y me dan ganas de cuidarte siempre.</p>
+      </article>
+      <article class="detalle">
+        <div class="detalle-top"><span class="detalle-num">09</span><h3>Lo que quiero con vos</h3></div>
+        <p>No quiero algo de un rato. Quiero estar, cuidarte, escucharte y acompañarte en las buenas y en las malas. Quiero que seamos nosotros de verdad.</p>
+      </article>
+    </div>
+
+    <div class="nav-pagina">
+      <button class="btn ghost" type="button" data-ir="p-razones">Volver a las razones</button>
+      <button class="btn" type="button" data-ir="p-juego">Siguiente: el mini juego</button>
+    </div>
+  </section>
+
+<style>
+  /* ---------- Pagina 3: Mis razones ---------- */
+  .grid-razones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+  .razon {
+    height: 176px;
+    perspective: 1000px;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: transform .25s ease;
+  }
+  .razon:hover { transform: translateY(-3px); }
+  .razon-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .6s cubic-bezier(.3, .8, .3, 1);
+  }
+  .razon.volteada .razon-inner { transform: rotateY(180deg); }
+  .razon-cara {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 15px 17px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid rgba(255, 255, 255, .28);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+    overflow: hidden;
+  }
+  .razon-frente {
+    align-items: center;
+    text-align: center;
+    background: rgba(255, 255, 255, .14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+  }
+  .razon-frente .num {
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #ffd6e4;
+    font-weight: 700;
+  }
+  .razon-frente .ico { font-size: 2rem; line-height: 1.1; }
+  .razon-frente .toca { font-size: .78rem; color: rgba(255, 255, 255, .78); }
+  .razon-atras {
+    transform: rotateY(180deg);
+    background: linear-gradient(160deg, #fff7f2, #ffe3ec);
+    color: #5a2942;
+  }
+  .razon-atras .titulo-razon {
+    display: block;
+    font-size: .95rem;
+    font-weight: 700;
+    color: #b0235f;
+    line-height: 1.25;
+  }
+  .razon-atras .texto-razon {
+    display: block;
+    font-size: .85rem;
+    line-height: 1.45;
+    color: #5a3348;
+  }
+  #btnVoltear { margin-top: 18px; }
+  @media (max-width: 560px) {
+    .grid-razones { grid-template-columns: 1fr; }
+    .razon { height: 150px; }
+  }
+</style>
+
+  <!-- ============ PAGINA 3: MIS RAZONES ============ -->
+  <section class="pagina" id="p-razones">
+    <div class="kicker">Pagina 3 de 6 · Mis razones</div>
+    <h2>¿Por que quiero ser tu novio?</h2>
+    <p class="intro">Toca cada tarjeta para dar vuelta las razones. Si, son ocho. Si, todas son verdad.</p>
+
+    <div class="grid-razones" id="gridRazones">
+      <button class="razon" type="button" aria-pressed="false">
+        <span class="razon-inner">
+          <span class="razon-cara razon-frente">
+            <span class="num">Razon #1</span>
+            <span class="ico" aria-hidden="true">💬</span>
+            <span class="toca">Toca para ver</span>
+          </span>
+          <span class="razon-cara razon-atras">
+            <span class="titulo-razon">Porque hasta cuando me quedo sin tema quiero seguir con vos</span>
+            <span class="texto-razon">A veces no se que decir, pero igual me quedo en llamada o esperando tu mensaje. Con vos hasta el silencio es lindo.</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="razon" type="button" aria-pressed="false">
+        <span class="razon-inner">
+          <span class="razon-cara razon-frente">
+            <span class="num">Razon #2</span>
+            <span class="ico" aria-hidden="true">🥰</span>
+            <span class="toca">Toca para ver</span>
+          </span>
+          <span class="razon-cara razon-atras">
+            <span class="titulo-razon">Porque me decis precioso</span>
+            <span class="texto-razon">Y aunque me hago el tranquilo, me derrito cada vez. Me gusta que seas vos la que me lo dice.</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="razon" type="button" aria-pressed="false">
+        <span class="razon-inner">
+          <span class="razon-cara razon-frente">
+            <span class="num">Razon #3</span>
+            <span class="ico" aria-hidden="true">📞</span>
+            <span class="toca">Toca para ver</span>
+          </span>
+          <span class="razon-cara razon-atras">
+            <span class="titulo-razon">Porque en llamada se me pasa el tiempo</span>
+            <span class="texto-razon">Aunque estes a mil, aunque sea un ratito: si estas vos, yo me quedo.</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="razon" type="button" aria-pressed="false">
+        <span class="razon-inner">
+          <span class="razon-cara razon-frente">
+            <span class="num">Razon #4</span>
+            <span class="ico" aria-hidden="true">😂</span>
+            <span class="toca">Toca para ver</span>
+          </span>
+          <span class="razon-cara razon-atras">
+            <span class="titulo-razon">Porque me haces reir</span>
+            <span class="texto-razon">Tus carcajadas, tus uwu y tu forma de contar todo. No hay dia aburrido con vos.</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="razon" type="button" aria-pressed="false">
+        <span class="razon-inner">
+          <span class="razon-cara razon-frente">
+            <span class="num">Razon #5</span>
+            <span class="ico" aria-hidden="true">🤗</span>
+            <span class="toca">Toca para ver</span>
+          </span>
+          <span class="razon-cara razon-atras">
+            <span class="titulo-razon">Porque cuidas de mi</span>
+            <span class="texto-razon">Me preguntas si llegue, me decis que me cuide y te preocupas por mi. Quiero devolverte todo eso.</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="razon" type="button" aria-pressed="false">
+        <span class="razon-inner">
+          <span class="razon-cara razon-frente">
+            <span class="num">Razon #6</span>
+            <span class="ico" aria-hidden="true">💍</span>
+            <span class="toca">Toca para ver</span>
+          </span>
+          <span class="razon-cara razon-atras">
+            <span class="titulo-razon">Porque quiero que sea oficial</span>
+            <span class="texto-razon">Me gusta lo nuestro, pero quiero poder decir con orgullo: Danae es mi novia.</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="razon" type="button" aria-pressed="false">
+        <span class="razon-inner">
+          <span class="razon-cara razon-frente">
+            <span class="num">Razon #7</span>
+            <span class="ico" aria-hidden="true">🏠</span>
+            <span class="toca">Toca para ver</span>
+          </span>
+          <span class="razon-cara razon-atras">
+            <span class="titulo-razon">Porque me haces sentir en casa</span>
+            <span class="texto-razon">Con vos me siento comodo, escuchado y tranquilo. Donde estas vos, estoy bien yo.</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="razon" type="button" aria-pressed="false">
+        <span class="razon-inner">
+          <span class="razon-cara razon-frente">
+            <span class="num">Razon #8</span>
+            <span class="ico" aria-hidden="true">🌻</span>
+            <span class="toca">Toca para ver</span>
+          </span>
+          <span class="razon-cara razon-atras">
+            <span class="titulo-razon">Porque quiero un futuro con vos</span>
+            <span class="texto-razon">No pienso en algo de un rato: pienso en vos en mis dias y en mis planes. Y me gusta lo que imagino.</span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <button class="btn-mini" id="btnVoltear" type="button">Dar vuelta todas las tarjetas</button>
+
+    <div class="nav-pagina">
+      <button class="btn ghost" type="button" data-ir="p-carta">Volver a la carta</button>
+      <button class="btn" type="button" data-ir="p-detalles">Siguiente: mas detalles</button>
+    </div>
+  </section>
+
+  <!-- ============ PAGINA 4: MINI JUEGO ============ -->
+  <section class="pagina" id="p-juego">
+    <div class="kicker">Pagina 5 de 6 · Mini juego</div>
+    <h2>Encontra las parejas</h2>
+    <p class="intro">Toca dos cartas por turno. Si coinciden, quedan descubiertas y te cuento un poquito de cada una. Hay 6 parejas.</p>
+
+    <div class="memoria-stats">
+      <span>Parejas: <strong id="memParejas">0 / 6</strong></span>
+      <span>Intentos: <strong id="memIntentos">0</strong></span>
+    </div>
+    <p class="memoria-mensaje" id="memMensaje">A ver si las encontras todas...</p>
+
+    <div class="memoria-tablero" id="memTablero"></div>
+
+    <div class="memoria-completa" id="memCompleta">Encontraste las 6 parejas. Ahora si... llega la preguntita.</div>
+
+    <button class="btn-mini" id="btnJuegoReiniciar" type="button">Reiniciar juego</button>
+
+    <div class="nav-pagina">
+      <button class="btn ghost" type="button" data-ir="p-detalles">Volver a los detalles</button>
+      <button class="btn revelar" id="btnJuegoSiguiente" type="button" data-ir="p-pregunta">Siguiente: la preguntita</button>
+    </div>
+  </section>
+
+  <!-- ============ PAGINA 5: LA PREGUNTA ============ -->
+  <section class="pagina" id="p-pregunta">
+    <div class="kicker">Pagina 6 de 6 · La pregunta</div>
+    <div class="tarjeta-vidrio">
+      <div class="sol-wrap"><span class="sol" style="--s:70px"></span></div>
+      <h2 id="preguntaTitulo"></h2>
+      <p class="pista" id="preguntaPista"></p>
+      <div class="botones">
+        <button class="btn si" id="btnSi" type="button">Si, quiero</button>
+        <button class="btn no" id="btnNo" type="button">No</button>
+      </div>
+    </div>
+    <button class="enlace-volver" type="button" data-ir="p-juego">Volver al mini juego</button>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section class="pagina" id="p-final">
+    <div class="kicker">Final · Lo logramos</div>
+    <div class="tarjeta-vidrio">
+      <div class="sol-wrap grande"><span class="sol" style="--s:96px"></span></div>
+      <h2 id="finalTitulo"></h2>
+      <div class="ticket" id="ticket"></div>
+      <p class="texto-final" id="finalTexto"></p>
+      <p class="pd" id="finalPD"></p>
+      <button class="btn fantasma" id="btnReiniciar" type="button">Volver a leer desde el principio</button>
+    </div>
+  </section>
+
+</main>
+
+<button class="btn-musica flotante oculto" id="btnMusicaFlotante" type="button" aria-label="Poner o pausar la cancion" aria-pressed="false">
+  <span class="icono-musica" aria-hidden="true"></span>
+</button>
+<audio id="audioFondo" src="ama-de-mi-sol.mp3" preload="auto" loop></audio>
+
+<script>
+/* ============================================================
+   PERSONALIZA AQUI: todo lo que se muestra en las paginas
+   ============================================================ */
+const CONFIG = {
+  // Portada
+  nombre: "Danae",
+
+  // Pagina 2: la carta
+  para: "Para Danae, mi persona favorita",
+  carta: [
+    "Hola, mi amor. Si estas leyendo esto es porque me arme de valor para decirte algo que vengo pensando hace un tiempo.",
+    "Se que ya nos decimos amor, que nos quedamos en llamada, que me decis precioso y que nuestro Teamomuxo ya es de los dos. Pero ultimamente me di cuenta de que quiero que todo eso tenga nombre: quiero ser tu novio.",
+    "Danae, me gusta todo de vos. Me gusta como me hablas, como me haces reir y como me haces sentir cuando me decis amor. Con vos me siento en casa, y eso no me habia pasado con nadie.",
+    "Me gustas muchisimo, Danae. Me gusta tu forma de reirte, como me contas tus cosas, como te emocionas con el arbolito y como te preocupas por mi. Con vos hasta esperar a que salgas se siente lindo.",
+    "Quiero que sepas que me tenes para lo que sea: para escucharte, para hacerte reir cuando estes mal, para esperarte y para elegirte todos los dias. No quiero algo de un rato, quiero algo de verdad con vos.",
+    "No te apuro ni te quiero poner presion: solo queria que supieras que de este lado hay alguien que te piensa todos los dias y que se puso re nervioso escribiendo esto.",
+    "Y como las palabras solas no alcanzan, te deje unas paginas mas: con mas detalles, un mini juego incluido... y una preguntita al final."
+  ],
+  firma: "Te amo muxo, Mixu",
+
+  // Pagina 5: la pregunta
+  pregunta: "Danae, queres ser mi novia?",
+  pista: "Tomate tu tiempo, mi amor... aunque el boton No esta un poco timido",
+
+  // Final (cuando dice que si)
+  ticket: "Oficialmente novios · Mixu y Danae",
+  finalTitulo: "¡Danae dijo que si!",
+  finalTexto: "¡Soy el novio mas feliz del mundo! Gracias por decir que si, mi amor. Prometo cuidarte, hacerte reir, avisarte cuando salga, mandarte todas las fotos que quieras y quedarme en llamada todo el tiempo que haga falta. Quiero hacerte feliz todos los dias y que nunca te falte nada de mi. Y desde hoy, Ama De Mi Sol es nuestra cancion.",
+  finalPD: "P.D. Teamomuxo. Ahora si, oficial.",
+
+  // Frases del boton No cuando sale huyendo
+  frasesNo: [
+    "No",
+    "¿Seguro, mi amor?",
+    "Pensalo bien, preciosa...",
+    "El boton No esta timido",
+    "Ultima oportunidad",
+    "Ya solo existe el Si"
+  ]
+};
+
+// Parejas del mini juego: palabra y dato que se muestra al encontrarla
+const PAREJAS = [
+  { id: 1, palabra: "Teamomuxo", clase: "par-1", dato: "Teamomuxo: nuestra palabra inventada." },
+  { id: 2, palabra: "Llamada",   clase: "par-2", dato: "Llamada: esos ratitos que son lo mas." },
+  { id: 3, palabra: "Arbolito",  clase: "par-3", dato: "Arbolito: el regalo que se abre el 25." },
+  { id: 4, palabra: "24",        clase: "par-4", dato: "24: ya estamos 24." },
+  { id: 5, palabra: "Fotos",     clase: "par-5", dato: "Fotos: las que me pedis siempre." },
+  { id: 6, palabra: "Precioso",  clase: "par-6", dato: "Precioso: como me decis vos." }
+];
+/* ============================================================ */
+
+const $ = (id) => document.getElementById(id);
+const paginas = Array.from(document.querySelectorAll('.pagina'));
+const app = $('app');
+
+/* ---------- Pasos de la barra superior ---------- */
+const PASOS = [
+  { id: 'p-nosotros', num: 1, etiqueta: 'Nosotros' },
+  { id: 'p-carta',    num: 2, etiqueta: 'La carta' },
+  { id: 'p-razones',  num: 3, etiqueta: 'Razones' },
+  { id: 'p-detalles', num: 4, etiqueta: 'Detalles' },
+  { id: 'p-juego',    num: 5, etiqueta: 'Mini juego' },
+  { id: 'p-pregunta', num: 6, etiqueta: 'La pregunta' }
+];
+
+let actual = 'p-inicio';
+const desbloqueadas = new Set();
+
+const contPasos = $('pasos');
+PASOS.forEach(p => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'paso';
+  b.dataset.id = p.id;
+  b.innerHTML = '<span class="num">' + p.num + '</span><span class="etiqueta">' + p.etiqueta + '</span>';
+  b.addEventListener('click', () => {
+    if (desbloqueadas.has(p.id)) irA(p.id);
+  });
+  contPasos.appendChild(b);
+});
+
+function actualizarNav() {
+  const enPasos = PASOS.some(p => p.id === actual);
+  $('nav').classList.toggle('oculto', !enPasos);
+  document.body.classList.toggle('con-nav', enPasos);
+  $('btnMusicaFlotante').classList.toggle('oculto', actual === 'p-inicio');
+  document.querySelectorAll('.paso').forEach(b => {
+    const id = b.dataset.id;
+    b.classList.toggle('activo', id === actual);
+    b.disabled = !desbloqueadas.has(id);
+  });
+}
+
+/* ---------- Navegacion entre paginas ---------- */
+function irA(id) {
+  if (actual === 'p-carta' && id !== 'p-carta' && cartaEstado === 'escribiendo') {
+    terminarCarta(false);
+  }
+
+  actual = id;
+  paginas.forEach(p => p.classList.toggle('activa', p.id === id));
+
+  if (PASOS.some(p => p.id === id)) desbloqueadas.add(id);
+  actualizarNav();
+  app.scrollTop = 0;
+
+  if (id === 'p-carta' && cartaEstado === 'inicial') iniciarCarta();
+  if (id === 'p-pregunta') reiniciarPregunta();
+}
+
+document.querySelectorAll('[data-ir]').forEach(b => {
+  b.addEventListener('click', () => irA(b.dataset.ir));
+});
+
+/* ---------- Textos desde la configuracion ---------- */
+$('nombrePortada').textContent = CONFIG.nombre;
+$('preguntaTitulo').textContent = CONFIG.pregunta;
+$('preguntaPista').textContent = CONFIG.pista;
+$('ticket').textContent = CONFIG.ticket;
+$('finalTitulo').textContent = CONFIG.finalTitulo;
+$('finalTexto').textContent = CONFIG.finalTexto;
+$('finalPD').textContent = CONFIG.finalPD;
+
+/* ---------- Particulas doradas de fondo ---------- */
+function crearParticulaFondo() {
+  const s = document.createElement('span');
+  s.className = 'particula';
+  const tam = (2 + Math.random() * 4).toFixed(1);
+  s.style.width = tam + 'px';
+  s.style.height = tam + 'px';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.animationDuration = (9 + Math.random() * 8) + 's';
+  s.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+  s.style.setProperty('--rot', (Math.random() * 120 - 60) + 'deg');
+  document.body.appendChild(s);
+  s.addEventListener('animationend', () => s.remove());
+}
+for (let i = 0; i < 10; i++) setTimeout(crearParticulaFondo, i * 250);
+setInterval(crearParticulaFondo, 420);
+
+/* ---------- Pagina 2: la carta con maquina de escribir ---------- */
+const hoja = $('hoja');
+const textoCarta = $('textoCarta');
+const btnResponder = $('btnResponder');
+const pistaCarta = $('pistaCarta');
+const firma = $('firma');
+
+let cartaEstado = 'inicial'; // 'inicial' | 'escribiendo' | 'completa'
+let cartaTimeout = null;
+let cartaToken = 0;
+
+function iniciarCarta() {
+  cartaEstado = 'escribiendo';
+  const token = ++cartaToken;
+  textoCarta.innerHTML = '';
+  hoja.scrollTop = 0;
+  btnResponder.classList.remove('visible');
+  firma.classList.remove('visible');
+  pistaCarta.classList.add('visible');
+
+  let pi = 0, ci = 0;
+  let p = document.createElement('p');
+  textoCarta.appendChild(p);
+
+  function paso() {
+    if (token !== cartaToken) return;
+    if (pi >= CONFIG.carta.length) { completarCartaVisual(false); return; }
+    const texto = CONFIG.carta[pi];
+    if (ci < texto.length) {
+      const ch = texto[ci++];
+      p.textContent += ch;
+      hoja.scrollTop = hoja.scrollHeight;
+      const pausa = /[.,!?…]/.test(ch) ? 115 : 17;
+      cartaTimeout = setTimeout(paso, pausa);
+    } else {
+      pi++;
+      ci = 0;
+      if (pi < CONFIG.carta.length) {
+        p = document.createElement('p');
+        textoCarta.appendChild(p);
+        cartaTimeout = setTimeout(paso, 300);
+      } else {
+        completarCartaVisual(false);
+      }
+    }
+  }
+  paso();
+}
+
+function completarCartaVisual(porToque) {
+  cartaEstado = 'completa';
+  firma.classList.add('visible');
+  btnResponder.classList.add('visible');
+  pistaCarta.classList.remove('visible');
+  hoja.scrollTop = porToque ? 0 : hoja.scrollHeight;
+}
+
+function terminarCarta(porToque) {
+  if (cartaEstado !== 'escribiendo') return;
+  cartaToken++;
+  clearTimeout(cartaTimeout);
+  textoCarta.innerHTML = '';
+  CONFIG.carta.forEach(t => {
+    const p = document.createElement('p');
+    p.textContent = t;
+    textoCarta.appendChild(p);
+  });
+  completarCartaVisual(porToque);
+}
+
+hoja.addEventListener('click', () => {
+  if (cartaEstado === 'escribiendo') terminarCarta(true);
+});
+
+function reiniciarCarta() {
+  cartaToken++;
+  clearTimeout(cartaTimeout);
+  cartaEstado = 'inicial';
+  textoCarta.innerHTML = '';
+  btnResponder.classList.remove('visible');
+  pistaCarta.classList.remove('visible');
+  firma.classList.remove('visible');
+  $('para').textContent = CONFIG.para;
+  firma.textContent = CONFIG.firma;
+}
+
+/* ---------- Pagina 3: tarjetas que se dan vuelta ---------- */
+const razones = Array.from(document.querySelectorAll('.razon'));
+const btnVoltear = $('btnVoltear');
+
+razones.forEach(r => {
+  r.addEventListener('click', () => {
+    r.classList.toggle('volteada');
+    r.setAttribute('aria-pressed', r.classList.contains('volteada') ? 'true' : 'false');
+  });
+});
+
+btnVoltear.addEventListener('click', () => {
+  const todas = razones.every(r => r.classList.contains('volteada'));
+  razones.forEach(r => {
+    r.classList.toggle('volteada', !todas);
+    r.setAttribute('aria-pressed', !todas ? 'true' : 'false');
+  });
+  btnVoltear.textContent = todas
+    ? 'Dar vuelta todas las tarjetas'
+    : 'Ocultar las razones';
+});
+
+function reiniciarRazones() {
+  razones.forEach(r => {
+    r.classList.remove('volteada');
+    r.setAttribute('aria-pressed', 'false');
+  });
+  btnVoltear.textContent = 'Dar vuelta todas las tarjetas';
+}
+
+/* ---------- Pagina 5: mini juego de parejas ---------- */
+const tablero = $('memTablero');
+const memParejas = $('memParejas');
+const memIntentos = $('memIntentos');
+const memMensaje = $('memMensaje');
+const memCompleta = $('memCompleta');
+const btnJuegoSiguiente = $('btnJuegoSiguiente');
+
+let primeraCarta = null;
+let bloqueadoJuego = false;
+let parejasEncontradas = 0;
+let intentosJuego = 0;
+let juegoTimeout = null;
+
+function barajar(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+function reiniciarJuego() {
+  clearTimeout(juegoTimeout);
+  primeraCarta = null;
+  bloqueadoJuego = false;
+  parejasEncontradas = 0;
+  intentosJuego = 0;
+  memParejas.textContent = '0 / ' + PAREJAS.length;
+  memIntentos.textContent = '0';
+  memMensaje.textContent = 'A ver si las encontras todas...';
+  memCompleta.classList.remove('visible');
+  btnJuegoSiguiente.classList.remove('visible');
+  tablero.innerHTML = '';
+
+  const cartas = [];
+  PAREJAS.forEach(p => { cartas.push(p); cartas.push(p); });
+  barajar(cartas);
+
+  cartas.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'memoria-carta';
+    b.dataset.par = c.id;
+    b.setAttribute('aria-label', 'Carta para descubrir');
+    b.innerHTML =
+      '<span class="memoria-inner">' +
+        '<span class="memoria-cara memoria-dorso"><span class="sol" style="--s:21px"></span></span>' +
+        '<span class="memoria-cara memoria-frente ' + c.clase + '">' + c.palabra + '</span>' +
+      '</span>';
+    b.addEventListener('click', () => clickCarta(b));
+    tablero.appendChild(b);
+  });
+}
+
+function clickCarta(btn) {
+  if (bloqueadoJuego) return;
+  if (btn.classList.contains('volteada') || btn.classList.contains('acertada')) return;
+
+  btn.classList.add('volteada');
+
+  if (!primeraCarta) { primeraCarta = btn; return; }
+
+  const a = primeraCarta;
+  const b = btn;
+  primeraCarta = null;
+  intentosJuego++;
+  memIntentos.textContent = intentosJuego;
+
+  if (a.dataset.par === b.dataset.par) {
+    a.classList.add('acertada');
+    b.classList.add('acertada');
+    parejasEncontradas++;
+    memParejas.textContent = parejasEncontradas + ' / ' + PAREJAS.length;
+    const info = PAREJAS.find(p => String(p.id) === a.dataset.par);
+    memMensaje.textContent = 'Coincidieron. ' + info.dato;
+
+    if (parejasEncontradas === PAREJAS.length) {
+      memMensaje.textContent = 'Las encontraste todas.';
+      memCompleta.classList.add('visible');
+      btnJuegoSiguiente.classList.add('visible');
+      explosionDeAmor(26);
+    }
+  } else {
+    bloqueadoJuego = true;
+    memMensaje.textContent = 'Esas no coinciden... proba de nuevo.';
+    juegoTimeout = setTimeout(() => {
+      a.classList.remove('volteada');
+      b.classList.remove('volteada');
+      bloqueadoJuego = false;
+    }, 900);
+  }
+}
+
+$('btnJuegoReiniciar').addEventListener('click', reiniciarJuego);
+
+/* ---------- Pagina 5: el boton No que huye ---------- */
+const btnSi = $('btnSi');
+const btnNo = $('btnNo');
+let intentosNo = 0;
+let huyendo = false;
+
+function huir(e) {
+  if (e) e.preventDefault();
+  if (huyendo) return;
+  huyendo = true;
+  setTimeout(() => { huyendo = false; }, 120);
+
+  if (!btnNo.classList.contains('fugitivo')) btnNo.classList.add('fugitivo');
+
+  const pad = 14;
+  const w = btnNo.offsetWidth;
+  const h = btnNo.offsetHeight;
+  const maxX = Math.max(pad, window.innerWidth - w - pad);
+  const maxY = Math.max(pad, window.innerHeight - h - pad);
+  const rectSi = btnSi.getBoundingClientRect();
+
+  let x = pad, y = pad;
+  for (let i = 0; i < 30; i++) {
+    x = pad + Math.random() * (maxX - pad);
+    y = pad + Math.random() * (maxY - pad);
+    const lejosDeSi =
+      x + w + 24 < rectSi.left || x > rectSi.right + 24 ||
+      y + h + 24 < rectSi.top  || y > rectSi.bottom + 24;
+    if (lejosDeSi) break;
+  }
+
+  btnNo.style.left = x + 'px';
+  btnNo.style.top = y + 'px';
+
+  intentosNo++;
+  btnNo.textContent = CONFIG.frasesNo[Math.min(intentosNo, CONFIG.frasesNo.length - 1)];
+  btnNo.style.transform = 'scale(' + Math.max(0.55, 1 - intentosNo * 0.06) + ')';
+  btnSi.style.transform = 'scale(' + Math.min(1 + intentosNo * 0.12, 1.85) + ')';
+}
+
+btnNo.addEventListener('pointerenter', huir);
+btnNo.addEventListener('pointerdown', huir);
+btnNo.addEventListener('click', huir);
+btnNo.addEventListener('touchstart', huir, { passive: false });
+
+function reiniciarPregunta() {
+  intentosNo = 0;
+  btnNo.classList.remove('fugitivo');
+  btnNo.style.left = '';
+  btnNo.style.top = '';
+  btnNo.style.transform = '';
+  btnNo.textContent = 'No';
+  btnSi.style.transform = '';
+}
+
+/* ---------- Final: explosion de soles ---------- */
+function explosionDeAmor(cantidad) {
+  const n = cantidad || 70;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'sol-boom';
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 120 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.65;
+    const tam = (8 + Math.random() * 16).toFixed(1);
+    const brillo = (1 + Math.random() * 0.5).toFixed(2);
+    s.innerHTML = '<span class="sol" style="--s:' + tam + 'px;filter:brightness(' + brillo + ')"></span>';
+    s.style.setProperty('--tx', Math.cos(ang) * dist + 'px');
+    s.style.setProperty('--ty', Math.sin(ang) * dist + 'px');
+    s.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+    s.style.animationDelay = (Math.random() * 0.3) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 2400);
+  }
+}
+
+btnSi.addEventListener('click', () => {
+  btnSi.style.transform = '';
+  irA('p-final');
+  explosionDeAmor(70);
+});
+
+/* ---------- Musica: Ama De Mi Sol (Milo J) ---------- */
+const audio = $('audioFondo');
+const reproductor = $('reproductor');
+const btnMusicaPortada = $('btnMusicaPortada');
+const btnMusicaFlotante = $('btnMusicaFlotante');
+audio.volume = 0.72;
+
+function pintarMusica() {
+  const sonando = !audio.paused && !audio.ended;
+  reproductor.classList.toggle('sonando', sonando);
+  [btnMusicaPortada, btnMusicaFlotante].forEach(b => {
+    b.classList.toggle('sonando', sonando);
+    b.setAttribute('aria-pressed', sonando ? 'true' : 'false');
+    b.setAttribute('aria-label', sonando ? 'Pausar la cancion' : 'Poner la cancion');
+  });
+}
+
+function reproducirMusica() {
+  const intento = audio.play();
+  if (intento && typeof intento.catch === 'function') {
+    intento.catch(() => pintarMusica());
+  }
+}
+
+function alternarMusica() {
+  if (audio.paused) reproducirMusica();
+  else audio.pause();
+}
+
+audio.addEventListener('play', pintarMusica);
+audio.addEventListener('pause', pintarMusica);
+audio.addEventListener('volumechange', pintarMusica);
+btnMusicaPortada.addEventListener('click', (e) => {
+  e.stopPropagation();
+  alternarMusica();
+});
+btnMusicaFlotante.addEventListener('click', alternarMusica);
+pintarMusica();
+
+/* ---------- Volver a empezar ---------- */
+function reiniciarTodo() {
+  desbloqueadas.clear();
+  reiniciarPregunta();
+  reiniciarCarta();
+  reiniciarRazones();
+  reiniciarJuego();
+
+  actual = 'p-inicio';
+  paginas.forEach(p => p.classList.toggle('activa', p.id === 'p-inicio'));
+  actualizarNav();
+  app.scrollTop = 0;
+}
+
+$('btnReiniciar').addEventListener('click', reiniciarTodo);
+
+$('btnAbrir').addEventListener('click', () => {
+  desbloqueadas.clear();
+  reproducirMusica();
+  irA('p-nosotros');
+});
+
+/* ---------- Estado inicial ---------- */
+reiniciarCarta();
+reiniciarJuego();
+actualizarNav();
+</script>
+</body>
+</html>
